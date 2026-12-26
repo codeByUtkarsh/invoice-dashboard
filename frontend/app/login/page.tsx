@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { api, saveSession, type Session } from "@/lib/api";
 import { ErrorNote } from "@/components/ui";
 
@@ -10,6 +10,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false);
+
+  // The hosted API sleeps when idle, so say why a first sign-in takes long.
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setTimeout(() => setSlow(true), 3000);
+    return () => { clearTimeout(timer); setSlow(false); };
+  }, [busy]);
 
   async function submit(e?: FormEvent, demo?: { username: string; password: string }) {
     e?.preventDefault();
@@ -44,6 +52,9 @@ export default function LoginPage() {
           onClick={() => submit(undefined, { username: "viewer", password: "viewer-demo" })}>
           Explore as demo viewer
         </button>
+        <p role="status" className="text-center text-sm text-slate-500">
+          {slow && "Starting the demo server. This can take about a minute."}
+        </p>
       </form>
     </main>
   );
