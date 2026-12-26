@@ -2,7 +2,9 @@
 
 A small invoicing dashboard with made-up data: role-based login, searchable invoices, revenue summaries and an audit log.
 
-**Stack:** Next.js, Tailwind CSS, Spring Boot, MySQL.
+**Live demo:** https://invoice-dashboard-khaki.vercel.app (click **Explore as demo viewer**; the first load after a quiet spell can take about a minute).
+
+**Stack:** Next.js, Tailwind CSS, Spring Boot, MySQL (the live demo runs on PostgreSQL).
 
 ![Overview](screenshots/1-overview.jpg)
 
