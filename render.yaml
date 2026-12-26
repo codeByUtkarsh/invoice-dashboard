@@ -3,6 +3,7 @@ services:
     name: invoice-dashboard-api
     runtime: docker
     plan: free
+    region: frankfurt
     rootDir: backend
     envVars:
       - key: SPRING_PROFILES_ACTIVE
