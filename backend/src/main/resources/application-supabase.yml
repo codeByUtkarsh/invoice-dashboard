@@ -1,0 +1,9 @@
+# Hosted Postgres (Supabase). Set DB_URL, DB_USER and DB_PASSWORD.
+# Tables live in their own schema, which Supabase's public Data API does not expose by default.
+spring:
+  datasource:
+    hikari:
+      schema: invoices
+      maximum-pool-size: 5
+  flyway:
+    default-schema: invoices

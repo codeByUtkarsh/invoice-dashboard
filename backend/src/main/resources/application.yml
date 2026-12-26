@@ -5,6 +5,8 @@ spring:
     url: ${DB_URL:jdbc:mysql://localhost:3306/invoices}
     username: ${DB_USER:invoices}
     password: ${DB_PASSWORD:}
+  flyway:
+    locations: classpath:db/migration/{vendor}
   jpa:
     open-in-view: false
     hibernate:

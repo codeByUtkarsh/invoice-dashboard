@@ -57,3 +57,17 @@ The tests use the in-memory H2 database. They cover login, role permissions, val
 - There is no login rate limiting. Add it at the host or in the app.
 - The token is kept in `sessionStorage`. For real customer data, use an httpOnly cookie.
 - The demo viewer login is public on purpose and cannot write.
+
+## Deploy (Supabase, Render, Vercel)
+
+The hosted setup uses Postgres on Supabase, the API on Render and the web app on Vercel. Tested locally against Postgres 16.
+
+1. **Supabase:** create a project and save the database password. Under **Connect**, copy the **Session pooler** details (the direct connection is IPv6 only on the free plan).
+2. **Render:** choose **New > Blueprint** and pick this repository. It reads `render.yaml` and asks for:
+   - `DB_URL`: `jdbc:postgresql://<pooler-host>:5432/postgres?sslmode=require`
+   - `DB_USER`: `postgres.<project-ref>`
+   - `DB_PASSWORD`: the Supabase database password
+   - `ADMIN_PASSWORD`: a new long password
+3. **Vercel:** import this repository, set **Root Directory** to `frontend`, and add `API_URL` with the Render address (no trailing slash).
+
+The tables and demo data are created on first start. A free Render service sleeps when idle, so the first request after a break takes about a minute.
