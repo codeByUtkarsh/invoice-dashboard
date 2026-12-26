@@ -1,0 +1,8 @@
+# Run without MySQL: in-memory database, local use only.
+spring:
+  datasource:
+    url: jdbc:h2:mem:invoices;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+app:
+  admin-password: ${ADMIN_PASSWORD:admin-local-only}

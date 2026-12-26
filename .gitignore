@@ -1,0 +1,10 @@
+target/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.DS_Store
+
+# private notes, not for the public repo
+PORTFOLIO.md
